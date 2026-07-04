@@ -343,7 +343,10 @@ class FreeroutingCommands:
             logger.warning(f"Board save after autoroute failed: {e}")
 
         # Collect stats
-        tracks = self.board.GetTracks()
+        try:
+            tracks = list(self.board.Tracks())
+        except TypeError:
+            tracks = []
         track_count = 0
         via_count = 0
         for t in tracks:
@@ -475,7 +478,10 @@ class FreeroutingCommands:
             except Exception as e:
                 logger.warning(f"Board save after SES import failed: {e}")
 
-        tracks = self.board.GetTracks()
+        try:
+            tracks = list(self.board.Tracks())
+        except TypeError:
+            tracks = []
         track_count = sum(1 for t in tracks if t.GetClass() != "PCB_VIA")
         via_count = sum(1 for t in tracks if t.GetClass() == "PCB_VIA")
 
